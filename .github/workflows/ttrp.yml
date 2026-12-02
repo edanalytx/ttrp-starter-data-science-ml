@@ -17,5 +17,7 @@ jobs:
           cache: pip
       - name: Install
         run: python -m pip install -r requirements.txt
+      - name: Pipeline (make data, then describe, split, baseline, train if your Makefile has them)
+        run: python .ttrp/run_pipeline.py
       - name: Tests
         run: python .ttrp/run_tests.py

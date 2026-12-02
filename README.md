@@ -11,7 +11,8 @@ Keep the repo **public**: TTRP reviews the exact commit you hand in.
 | `src/load.py` | A working example: reads the orders, checks the keys, stops with the file and row on bad input. An example, not a solution. |
 | `tests/test_load.py` | Example tests with small hand-made files. Write yours the same way. |
 | `Makefile` | `make setup`, `make doctor`, `make data`, `make test`. Add your own targets. |
-| `.ttrp/`, `.github/workflows/ttrp.yml` | The TTRP check. It runs your tests on GitHub on every push. Do not change these. |
+| `.ttrp/`, `.github/workflows/ttrp.yml` | The TTRP check. On every push it runs `make data` (and `describe`, `split`, `baseline`, `train` once you add them), then your tests. Do not change these. |
+| `reports/` | Reports you hand in (validation report, data dictionary, metrics). Commit them. `data/processed/` is not committed. |
 | `docs/reflections/` | One reflection per backlog. |
 
 ## Set up on your laptop (Windows first)
@@ -36,7 +37,7 @@ Keep the repo **public**: TTRP reviews the exact commit you hand in.
 3. Push. GitHub Actions runs the **TTRP check** on a clean machine. Wait for the **green tick** on your commit.
 4. Hand in that commit on the board. TTRP checks the green run and the locked files first (free), then reviews your work against each point of the backlog.
 
-The check prints a line like `TTRP-TESTS passed=12 failed=0`. A hand-in needs at least one passing test and no failing test.
+The check prints `TTRP-PIPELINE ran=data failed=-` and a line like `TTRP-TESTS passed=12 failed=0`. A hand-in needs at least one passing test and no failing test.
 
 ## Rules
 - Use only the made-up data in `data/raw/`.
