@@ -7,13 +7,14 @@ Keep the repo **public**: TTRP reviews the exact commit you hand in.
 
 | Path | What it is |
 | --- | --- |
-| `data/raw/` | Made-up data for a wholesale shop: 12 months of customers, orders and order lines, and the same orders as an event export. Do not change it. |
 | `src/load.py` | A working example: reads the orders, checks the keys, stops with the file and row on bad input. An example, not a solution. |
 | `tests/test_load.py` | Example tests with small hand-made files. Write yours the same way. |
 | `Makefile` | `make setup`, `make doctor`, `make data`, `make test`. Add your own targets. |
 | `.ttrp/`, `.github/workflows/ttrp.yml` | The TTRP check. On every push it runs `make data` (and `describe`, `split`, `baseline`, `train` once you add them), then your tests. Do not change these. |
 | `reports/` | Reports you hand in (validation report, data dictionary, metrics). Commit them. `data/processed/` is not committed. |
 | `docs/reflections/` | One reflection per backlog. |
+
+**Your data.** Every resident gets their own shop data. Copy `ttrp.example.json` to `ttrp.json`, put in the data seed shown on your TTRP board, commit it, and run `make raw`. Do not edit `data/raw/`: the TTRP check makes it again from your seed on every push. Your numbers will differ from a friend's, so copied outputs will not match.
 
 ## Set up on your laptop (Windows first)
 
