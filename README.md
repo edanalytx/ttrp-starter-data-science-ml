@@ -1,6 +1,6 @@
 # TTRP Data Science & ML starter
 
-This repo is your workspace for one backlog family. Every backlog in the family continues here, on its own branch.
+This repo is your workspace for one project backlog. Every story in the project continues here, on its own branch.
 Keep the repo **public**: TTRP reviews the exact commit you hand in.
 
 ## What is inside
@@ -12,9 +12,9 @@ Keep the repo **public**: TTRP reviews the exact commit you hand in.
 | `Makefile` | `make setup`, `make doctor`, `make data`, `make test`. Add your own targets. |
 | `.ttrp/`, `.github/workflows/ttrp.yml` | The TTRP check. On every push it runs `make data` (and `describe`, `split`, `baseline`, `train` once you add them), then your tests. Do not change these. |
 | `reports/` | Reports you hand in (validation report, data dictionary, metrics). Commit them. `data/processed/` is not committed. |
-| `docs/reflections/` | One reflection per backlog. |
+| `docs/reflections/` | One reflection per story. |
 
-**Your data.** Every resident gets their own shop data. Copy `ttrp.example.json` to `ttrp.json` and put in the data seed shown on your TTRP board. Open **Project data** on TTRP, look at your tables, and download the files you need into `data/raw/` (keep the same names; files under *export* go in `data/raw/export/`). Commit `ttrp.json` and `data/raw/` and push. Never change files in `data/raw/`: write cleaned data to `data/processed/`. TTRP checks at hand-in that every file in `data/raw/` is exactly yours.
+**Your data.** Open **Project data** on TTRP, look at your tables, and download the files into `data/raw/` at the **Save to** path shown. Commit `data/raw/` and push. Never change files in `data/raw/`: write cleaned data to `data/processed/`. TTRP checks at hand-in that every file in `data/raw/` is exactly yours.
 
 ## Set up on your laptop (Windows first)
 
@@ -31,12 +31,12 @@ Keep the repo **public**: TTRP reviews the exact commit you hand in.
 
 **Laptop setup not working today?** Open the repo on GitHub → **Code** → **Codespaces** → **Create codespace**. Everything is installed for you. Fix your laptop later; the free Codespaces hours are limited.
 
-## How you work on each backlog
+## How you work on each story
 
-1. Start a branch for the backlog (the board shows its name).
+1. Start a branch for the story (the board shows its name).
 2. Build and test on your laptop: `make test` often.
 3. Push. GitHub Actions runs the **TTRP check** on a clean machine. Wait for the **green tick** on your commit.
-4. Hand in that commit on the board. TTRP checks the green run and the locked files first (free), then reviews your work against each point of the backlog.
+4. Hand in that commit on the board. TTRP checks the green run and the locked files first (free), then reviews your work against each point of the story.
 
 The check prints `TTRP-PIPELINE ran=data failed=-` and a line like `TTRP-TESTS passed=12 failed=0`. A hand-in needs at least one passing test and no failing test.
 

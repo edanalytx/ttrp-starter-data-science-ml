@@ -83,11 +83,7 @@ def matches(payload, ids, scores):
 
 
 def serve(scores):
-    try:
-        seed = json.loads(Path('ttrp.json').read_text(encoding='utf-8')).get('data_seed', 0)
-    except (OSError, ValueError, AttributeError):
-        seed = 0
-    ids = sorted(scores, key=lambda cid: hashlib.sha256(f'{seed}:{cid}'.encode()).hexdigest())[:5]
+    ids = sorted(scores, key=lambda cid: hashlib.sha256(f'ttrp:{cid}'.encode()).hexdigest())[:5]
     Path('reports').mkdir(exist_ok=True)
     with open('reports/serve.log', 'w', encoding='utf-8') as log:
         process = subprocess.Popen(['make', 'serve'], start_new_session=True, stdout=log, stderr=log)
