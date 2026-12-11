@@ -12,9 +12,6 @@ setup:            ## make a virtual environment and install the libraries
 doctor:           ## check your laptop is ready, with the fix for anything missing
 	$(PY) tools/doctor.py
 
-raw:              ## make your own data in data/raw from the seed in ttrp.json
-	$(PY) .ttrp/make_data.py
-
 data:             ## build the dataset (the example only loads and checks orders.csv)
 	$(PY) -m src.load
 

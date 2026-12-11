@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 
-from make_data import data_sha
+from data_sha import data_sha
 
 
 def dataset(path):

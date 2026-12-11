@@ -14,7 +14,7 @@ Keep the repo **public**: TTRP reviews the exact commit you hand in.
 | `reports/` | Reports you hand in (validation report, data dictionary, metrics). Commit them. `data/processed/` is not committed. |
 | `docs/reflections/` | One reflection per backlog. |
 
-**Your data.** Every resident gets their own shop data. Copy `ttrp.example.json` to `ttrp.json`, put in the data seed shown on your TTRP board, commit it, and run `make raw`. Do not edit `data/raw/`: the TTRP check makes it again from your seed on every push. Your numbers will differ from a friend's, so copied outputs will not match.
+**Your data.** Every resident gets their own shop data. Copy `ttrp.example.json` to `ttrp.json` and put in the data seed shown on your TTRP board. Open **Project data** on TTRP, look at your tables, and download the files you need into `data/raw/` (keep the same names; files under *export* go in `data/raw/export/`). Commit `ttrp.json` and `data/raw/` and push. Never change files in `data/raw/`: write cleaned data to `data/processed/`. TTRP checks at hand-in that every file in `data/raw/` is exactly yours.
 
 ## Set up on your laptop (Windows first)
 
